@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Animated Audit Report - Focus Note 14</title>
+    <style>
+        :root { --primary: #1a2a6c; --red-stamp: #b21f1f; }
+        body { font-family: "Times New Roman", serif; background-color: #333; margin: 0; overflow: hidden; }
+        
+        /* Container untuk Scroll Otomatis */
+        .viewport {
+            width: 100vw; height: 100vh; overflow: hidden; position: relative;
+        }
+
+        .page {
+            width: 210mm; min-height: 297mm; padding: 20mm; margin: 0 auto;
+            background: white; position: relative;
+            animation: scrollDown 8s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+        }
+
+        /* Sensor Nama */
+        .sensor { background: #000; color: #000; border-radius: 2px; padding: 0 5px; filter: blur(4px); }
+
+        /* Animasi Gerak Ke Bawah & Zoom */
+        @keyframes scrollDown {
+            0% { transform: translateY(0) scale(1); }
+            70% { transform: translateY(-450px) scale(1); }
+            100% { transform: translateY(-580px) scale(1.6); } /* Zoom ke Note 14 */
+        }
+
+        /* Kop Surat */
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .company-info h1 { margin: 0; font-size: 22px; color: var(--primary); }
+        .company-info p { margin: 2px 0; font-size: 9px; text-transform: uppercase; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9pt; }
+        th, td { border: 1px solid #000; padding: 6px; }
+        .money { text-align: right; font-weight: bold; }
+
+        /* Highlight Note 14 */
+        .note-container {
+            margin-top: 30px; padding: 15px; border: 2px solid #000; background: #fffde7;
+            position: relative; transition: all 0.5s;
+        }
+        .focus-box {
+            color: #d32f2f; font-size: 1.2em; text-decoration: underline; font-weight: bold;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { background: rgba(255, 235, 59, 0); }
+            to { background: rgba(255, 235, 59, 1); }
+        }
+
+        /* Stempel */
+        .stempel {
+            position: absolute; bottom: 20px; right: 50px; width: 100px; opacity: 0.6;
+            transform: rotate(-15deg); filter: sepia(1) saturate(5) hue-rotate(-50deg);
+        }
+    </style>
+</head>
+<body>
+
+<div class="viewport">
+    <div class="page">
+        <div class="header">
+            <div class="company-info">
+                <h1>INVILA™</h1>
+                <p>PT INVILA TIRTA NUSANTARA</p>
+                <p>Industrial Water Solutions & Infrastructure</p>
+            </div>
+            <div style="text-align: right; font-size: 9px;">
+                <strong>CONFIDENTIAL</strong><br>
+                REF: INV/AUDIT/2026/ALV
+            </div>
+        </div>
+
+        <h3 style="text-align:center; text-decoration: underline;">FINANCIAL IMPACT AUDIT REPORT</h3>
+
+        <table>
+            <tr>
+                <td width="30%">Target Auditee:</td>
+                <td><strong>PT ALIVINI INTERNASIONAL</strong></td>
+            </tr>
+            <tr>
+                <td>Penanggung Jawab:</td>
+                <td><span class="sensor">PIATOR SIMBOLON</span> (Senior Engineer)</td>
+            </tr>
+        </table>
+
+        <h4>I. Perbandingan Efisiensi Operasional</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Deskripsi</th>
+                    <th>Actual (PDAM)</th>
+                    <th>Invila™ WaaS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Volume Air</td>
+                    <td class="money">77.500 m³</td>
+                    <td class="money">77.500 m³</td>
+                </tr>
+                <tr>
+                    <td>Tarif Satuan</td>
+                    <td class="money">Rp 14.600</td>
+                    <td class="money" style="color:green;">Rp 11.500</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="height: 100px;"></div> <div class="note-container">
+            <p style="margin:0; line-height: 1.6;">
+                <strong>Note 14 - Utility Efficiency:</strong> Proyeksi di atas didasarkan pada data historis tagihan PDAM Desember 2022 (Ref: 02B22831/2207S). 
+                Ditemukan inefisiensi biaya operasional yang sangat signifikan bagi PT ALIVINI INTERNASIONAL dengan nilai 
+                <span class="focus-box">tagihan bruto sebesar Rp 1,095,000,000</span>. 
+                Skema WaaS dari Invila™ dirancang untuk memangkas angka ini hingga 20% tanpa investasi awal (Zero Capex).
+            </p>
+        </div>
+
+        <div style="margin-top: 50px; text-align: right;">
+            <p>Verified by System,</p>
+            <br><br>
+            <img src="https://www.pngplay.com/wp-content/uploads/12/Stamp-Transparent-Images.png" class="stempel">
+            <strong><span class="sensor">PIATOR SIMBOLON</span></strong><br>
+            <small>Senior Water & Strategic Engineer</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Script sederhana untuk me-restart animasi jika diklik
+    document.body.onclick = function() {
+        location.reload();
+    };
+</script>
+
+</body>
+</html>
